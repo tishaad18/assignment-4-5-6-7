@@ -1,0 +1,1159 @@
+/* ==================================================
+   GLOBAL
+================================================== */
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+
+  min-height: 100vh;
+
+  background: #ff1493;
+
+  color: #eee7dc;
+
+  font-family:
+    "Plus Jakarta Sans",
+    sans-serif;
+}
+
+
+/* ==================================================
+   PAGE
+================================================== */
+
+.museum-page {
+  width: 100%;
+
+  min-height: 100vh;
+
+  padding:
+    55px
+    30px
+    100px;
+
+  display: flex;
+
+  flex-direction: column;
+
+  align-items: center;
+}
+
+
+/* ==================================================
+   PAGE HEADING
+================================================== */
+
+.page-heading {
+  position: relative;
+
+  z-index: 60;
+
+  margin-bottom: -16px;
+
+  text-align: center;
+}
+
+
+/* SMALL TEXT ABOVE TITLE */
+
+.page-heading p {
+  position: relative;
+
+  left: -55px;
+
+  margin:
+    0
+    0
+    34px;
+
+  font-family:
+    "Josefin Sans",
+    sans-serif;
+
+  font-size: 0.65rem;
+
+  font-weight: 500;
+
+  letter-spacing: 0.24em;
+
+  color: #fff;
+}
+
+
+/* MAIN TITLE */
+
+.page-heading h1 {
+  position: relative;
+
+  margin: 0;
+
+  transform:
+    translateY(-12px);
+
+  font-family:
+    "Monsieur La Doulaise",
+    cursive;
+
+  font-size:
+    clamp(
+      5.5rem,
+      9vw,
+      9.5rem
+    );
+
+  font-weight: 400;
+
+  line-height: 0.75;
+
+  letter-spacing: 0;
+
+  color: #fff;
+
+  white-space: nowrap;
+}
+
+
+/* ==================================================
+   GOLD FRAME
+================================================== */
+
+.frame {
+  position: relative;
+
+  width:
+    min(
+      940px,
+      92vw
+    );
+
+  padding: 25px;
+
+  background:
+    linear-gradient(
+      135deg,
+      #6c4618,
+      #d3a64c 12%,
+      #fff0a7 20%,
+      #8b5d1d 32%,
+      #e3bc64 46%,
+      #714814 58%,
+      #e8c971 70%,
+      #8b5a17 84%,
+      #e9c870
+    );
+
+  border:
+    4px solid
+    #49300f;
+
+  box-shadow:
+    0 30px 70px
+    rgba(
+      0,
+      0,
+      0,
+      0.35
+    ),
+
+    inset 0 0 0 4px
+    #f3d782,
+
+    inset 0 0 25px
+    #5c3d13;
+}
+
+
+.frame::before {
+  content: "";
+
+  position: absolute;
+
+  inset: 8px;
+
+  border:
+    3px solid
+    rgba(
+      72,
+      44,
+      10,
+      0.75
+    );
+
+  pointer-events: none;
+}
+
+
+.frame::after {
+  content: "";
+
+  position: absolute;
+
+  inset: 17px;
+
+  border:
+    1px solid
+    rgba(
+      255,
+      236,
+      164,
+      0.85
+    );
+
+  pointer-events: none;
+}
+
+
+/* ==================================================
+   INNER FRAME
+================================================== */
+
+.frame-inner {
+  padding: 13px;
+
+  background: #151515;
+
+  border:
+    3px ridge
+    #dfbd69;
+}
+
+
+/* ==================================================
+   PAINTING BACKGROUND
+================================================== */
+
+.painting {
+  position: relative;
+
+  width: 100%;
+
+  aspect-ratio: 4 / 5;
+
+  overflow: hidden;
+
+  background:
+    radial-gradient(
+      ellipse at 50% 40%,
+      #555555 0%,
+      #353535 38%,
+      #1d1d1d 70%,
+      #080808 100%
+    );
+
+  box-shadow:
+    inset 0 0 100px
+    rgba(
+      0,
+      0,
+      0,
+      0.6
+    );
+}
+
+
+/* SUBTLE TEXTURE */
+
+.painting::after {
+  content: "";
+
+  position: absolute;
+
+  inset: 0;
+
+  z-index: 200;
+
+  opacity: 0.1;
+
+  background-image:
+    repeating-linear-gradient(
+      0deg,
+      transparent 0,
+      transparent 3px,
+      rgba(
+        255,
+        255,
+        255,
+        0.08
+      ) 4px
+    );
+
+  pointer-events: none;
+}
+
+
+/* ==================================================
+   INSTRUCTION
+================================================== */
+
+.instruction {
+  position: absolute;
+
+  top: 24px;
+
+  left: 50%;
+
+  z-index: 150;
+
+  margin: 0;
+
+  transform:
+    translateX(-50%);
+
+  font-family:
+    "Josefin Sans",
+    sans-serif;
+
+  font-size: 0.72rem;
+
+  font-weight: 500;
+
+  text-transform: uppercase;
+
+  letter-spacing: 0.18em;
+
+  color:
+    rgba(
+      255,
+      255,
+      255,
+      0.65
+    );
+}
+
+
+/* ==================================================
+   BOUQUET
+================================================== */
+
+.bouquet {
+  position: relative;
+
+  width: 100%;
+
+  height: 100%;
+}
+
+
+/* ==================================================
+   STEM PNGS
+================================================== */
+
+.stem-image {
+  position: absolute;
+
+  z-index: 10;
+
+  height: auto;
+
+  object-fit: contain;
+
+  pointer-events: none;
+
+  user-select: none;
+}
+
+
+/* LEFT STEM */
+
+.stem-1 {
+  width: 42%;
+
+  left: 18%;
+
+  bottom: 31%;
+
+  transform:
+    rotate(-7deg);
+}
+
+
+/* CENTER STEM */
+
+.stem-2 {
+  width: 43%;
+
+  left: 29%;
+
+  bottom: 31%;
+
+  transform:
+    rotate(0deg);
+}
+
+
+/* RIGHT STEM */
+
+.stem-3 {
+  width: 42%;
+
+  right: 17%;
+
+  bottom: 31%;
+
+  transform:
+    rotate(7deg);
+}
+
+
+/* ==================================================
+   VASE
+================================================== */
+
+.vase-image {
+  position: absolute;
+
+  left: 50%;
+
+  bottom: 0.5%;
+
+  z-index: 30;
+
+  width: 54%;
+
+  max-width: 540px;
+
+  height: auto;
+
+  transform:
+    translateX(-50%);
+
+  object-fit: contain;
+
+  pointer-events: none;
+
+  user-select: none;
+
+  filter:
+    drop-shadow(
+      0 24px 18px
+      rgba(
+        0,
+        0,
+        0,
+        0.35
+      )
+    );
+}
+
+
+/* ==================================================
+   FLOWER LINKS
+================================================== */
+
+.flower-link {
+  position: absolute;
+
+  z-index: 50;
+
+  display: block;
+
+  width: 29%;
+
+  aspect-ratio: 1 / 1;
+
+  text-decoration: none;
+
+  cursor: pointer;
+
+  transition:
+    transform 0.3s ease,
+    filter 0.3s ease,
+    opacity 0.3s ease;
+}
+
+
+/* ==================================================
+   FLOWER PNGS
+================================================== */
+
+.flower-image {
+  position: absolute;
+
+  width: 145%;
+
+  height: auto;
+
+  left: 50%;
+
+  top: 50%;
+
+  transform:
+    translate(
+      -50%,
+      -50%
+    );
+
+  pointer-events: none;
+
+  user-select: none;
+}
+
+
+/* ==================================================
+   FLOWER 1 — TISHAA
+================================================== */
+
+.flower-1 {
+  left: 14%;
+
+  top: 20%;
+
+  transform:
+    rotate(-7deg);
+}
+
+
+.flower-1 .flower-image {
+  transform:
+    translate(
+      -50%,
+      -39%
+    );
+}
+
+
+/* ==================================================
+   FLOWER 2 — MEHER
+================================================== */
+
+.flower-2 {
+  left: 36%;
+
+  top: 16%;
+
+  transform:
+    rotate(1deg);
+}
+
+
+.flower-2 .flower-image {
+  transform:
+    translate(
+      -50%,
+      -38%
+    );
+}
+
+
+/* ==================================================
+   FLOWER 3 — OLIVIA
+================================================== */
+
+.flower-3 {
+  right: 13%;
+
+  top: 21%;
+
+  transform:
+    rotate(7deg);
+}
+
+
+.flower-3 .flower-image {
+  transform:
+    translate(
+      -50%,
+      -39%
+    );
+}
+
+
+/* ==================================================
+   OTHER FLOWERS FADE ON HOVER
+================================================== */
+
+.bouquet:has(.flower-link:hover)
+.flower-link:not(:hover) {
+  opacity: 0.42;
+
+  filter:
+    saturate(0.65);
+}
+
+
+/* ==================================================
+   TISHAA HOVER
+================================================== */
+
+.flower-1:hover {
+  z-index: 90;
+
+  transform:
+    translateY(-14px)
+    rotate(-4deg)
+    scale(1.1);
+
+  filter:
+    drop-shadow(
+      0 18px 10px
+      rgba(
+        0,
+        0,
+        0,
+        0.4
+      )
+    );
+}
+
+
+/* ==================================================
+   MEHER HOVER
+================================================== */
+
+.flower-2:hover {
+  z-index: 90;
+
+  transform:
+    translateY(-14px)
+    rotate(3deg)
+    scale(1.1);
+
+  filter:
+    drop-shadow(
+      0 18px 10px
+      rgba(
+        0,
+        0,
+        0,
+        0.4
+      )
+    );
+}
+
+
+/* ==================================================
+   OLIVIA HOVER
+================================================== */
+
+.flower-3:hover {
+  z-index: 90;
+
+  transform:
+    translateY(-14px)
+    rotate(4deg)
+    scale(1.1);
+
+  filter:
+    drop-shadow(
+      0 18px 10px
+      rgba(
+        0,
+        0,
+        0,
+        0.4
+      )
+    );
+}
+
+
+/* ==================================================
+   STUDENT NAME POP-UP
+================================================== */
+
+.student-name {
+  position: absolute;
+
+  left: 50%;
+
+  top: -20px;
+
+  z-index: 120;
+
+  width: max-content;
+
+  padding:
+    9px
+    14px;
+
+  transform:
+    translate(
+      -50%,
+      12px
+    );
+
+  background: #ff1493;
+
+  color: #fff;
+
+  font-family:
+    "Josefin Sans",
+    sans-serif;
+
+  font-size: 0.72rem;
+
+  font-weight: 600;
+
+  letter-spacing: 0.16em;
+
+  text-transform: uppercase;
+
+  opacity: 0;
+
+  visibility: hidden;
+
+  transition:
+    opacity 0.25s ease,
+    transform 0.25s ease;
+
+  box-shadow:
+    0 6px 15px
+    rgba(
+      0,
+      0,
+      0,
+      0.3
+    );
+}
+
+
+/* NAME APPEARS */
+
+.flower-link:hover
+.student-name {
+  opacity: 1;
+
+  visibility: visible;
+
+  transform:
+    translate(
+      -50%,
+      0
+    );
+}
+
+
+/* NAME LABEL ARROW */
+
+.student-name::after {
+  content: "";
+
+  position: absolute;
+
+  left: 50%;
+
+  bottom: -7px;
+
+  transform:
+    translateX(-50%);
+
+  border-left:
+    6px solid
+    transparent;
+
+  border-right:
+    6px solid
+    transparent;
+
+  border-top:
+    7px solid
+    #ff1493;
+}
+
+
+/* ==================================================
+   MUSEUM LABEL
+================================================== */
+
+.museum-label {
+  width: 240px;
+
+  margin-top: 42px;
+
+  padding:
+    18px
+    20px;
+
+  background: #000;
+
+  color: #fff;
+
+  cursor: pointer;
+
+  border:
+    1px solid
+    rgba(
+      255,
+      255,
+      255,
+      0.18
+    );
+
+  box-shadow:
+    0 8px 22px
+    rgba(
+      0,
+      0,
+      0,
+      0.35
+    );
+
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease,
+    border-color 0.3s ease,
+    background 0.3s ease;
+}
+
+
+/* LABEL HOVER */
+
+.museum-label:hover {
+  transform:
+    translateY(-8px)
+    scale(1.04);
+
+  background: #090909;
+
+  border-color: #ff1493;
+
+  box-shadow:
+    0 14px 35px
+    rgba(
+      0,
+      0,
+      0,
+      0.42
+    ),
+
+    0 0 0 2px
+    #ff1493,
+
+    0 0 28px
+    rgba(
+      255,
+      20,
+      147,
+      0.55
+    );
+}
+
+
+.museum-label h2 {
+  margin:
+    0
+    0
+    5px;
+
+  font-family:
+    "Josefin Sans",
+    sans-serif;
+
+  font-size: 0.78rem;
+
+  font-weight: 700;
+
+  letter-spacing: 0.11em;
+
+  color: #fff;
+}
+
+
+.museum-label p {
+  margin:
+    0
+    0
+    8px;
+
+  font-size: 0.63rem;
+
+  line-height: 1.45;
+
+  color: #fff;
+}
+
+
+.label-description {
+  color:
+    rgba(
+      255,
+      255,
+      255,
+      0.7
+    );
+
+  transition:
+    color 0.3s ease;
+}
+
+
+.museum-label:hover
+.label-description {
+  color: #ff1493;
+}
+
+
+/* ==================================================
+   TABLET
+================================================== */
+
+@media (max-width: 800px) {
+
+  .museum-page {
+    padding:
+      35px
+      16px
+      70px;
+  }
+
+
+  .page-heading {
+    margin-bottom: -12px;
+  }
+
+
+  .page-heading p {
+    left: -35px;
+
+    margin-bottom: 28px;
+  }
+
+
+  .page-heading h1 {
+    font-size:
+      clamp(
+        4.5rem,
+        11vw,
+        7rem
+      );
+
+    transform:
+      translateY(-10px);
+  }
+
+
+  .frame {
+    width: 96vw;
+
+    padding: 16px;
+  }
+
+
+  .frame-inner {
+    padding: 8px;
+  }
+
+
+  .vase-image {
+    width: 57%;
+
+    bottom: 1%;
+  }
+
+
+  .stem-1 {
+    width: 43%;
+
+    left: 16%;
+
+    bottom: 30%;
+  }
+
+
+  .stem-2 {
+    width: 44%;
+
+    left: 28%;
+
+    bottom: 30%;
+  }
+
+
+  .stem-3 {
+    width: 43%;
+
+    right: 15%;
+
+    bottom: 30%;
+  }
+
+
+  .flower-link {
+    width: 31%;
+  }
+
+
+  .flower-1 {
+    left: 10%;
+
+    top: 21%;
+  }
+
+
+  .flower-2 {
+    left: 34.5%;
+
+    top: 16%;
+  }
+
+
+  .flower-3 {
+    right: 9%;
+
+    top: 22%;
+  }
+
+
+  .student-name {
+    font-size: 0.58rem;
+
+    padding:
+      7px
+      9px;
+  }
+
+}
+
+
+/* ==================================================
+   MOBILE
+================================================== */
+
+@media (max-width: 520px) {
+
+  .museum-page {
+    padding-top: 30px;
+  }
+
+
+  .page-heading {
+    margin-bottom: -5px;
+  }
+
+
+  .page-heading p {
+    left: -10px;
+
+    margin-bottom: 22px;
+
+    font-size: 0.55rem;
+  }
+
+
+  .page-heading h1 {
+    font-size:
+      clamp(
+        4rem,
+        17vw,
+        5.8rem
+      );
+
+    line-height: 0.8;
+
+    transform:
+      translateY(-9px);
+
+    white-space: normal;
+  }
+
+
+  .painting {
+    aspect-ratio:
+      3 / 5;
+  }
+
+
+  .instruction {
+    font-size:
+      0.52rem;
+  }
+
+
+  .vase-image {
+    width: 69%;
+
+    bottom: 1%;
+  }
+
+
+  .stem-1 {
+    width: 49%;
+
+    left: 9%;
+
+    bottom: 28%;
+  }
+
+
+  .stem-2 {
+    width: 49%;
+
+    left: 25%;
+
+    bottom: 28%;
+  }
+
+
+  .stem-3 {
+    width: 49%;
+
+    right: 8%;
+
+    bottom: 28%;
+  }
+
+
+  .flower-link {
+    width: 36%;
+  }
+
+
+  .flower-1 {
+    left: 3%;
+
+    top: 22%;
+  }
+
+
+  .flower-2 {
+    left: 32%;
+
+    top: 17%;
+  }
+
+
+  .flower-3 {
+    right: 2%;
+
+    top: 23%;
+  }
+
+
+  .flower-1:hover {
+    transform:
+      translateY(-8px)
+      rotate(-4deg)
+      scale(1.06);
+  }
+
+
+  .flower-2:hover {
+    transform:
+      translateY(-8px)
+      rotate(3deg)
+      scale(1.06);
+  }
+
+
+  .flower-3:hover {
+    transform:
+      translateY(-8px)
+      rotate(4deg)
+      scale(1.06);
+  }
+
+
+  .museum-label:hover {
+    transform:
+      translateY(-5px)
+      scale(1.02);
+  }
+
+}

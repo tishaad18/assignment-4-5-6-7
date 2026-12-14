@@ -1,0 +1,518 @@
+
+/* Page styling */
+
+/* Page styling */
+body {
+    margin: 0;
+    padding: 20px;
+    background-color: #eee6d5;
+    background-image:
+        radial-gradient(
+            ellipse at 20% 20%,
+            rgba(255, 252, 239, 0.8),
+            transparent 60%
+        ),
+        radial-gradient(
+            ellipse at 80% 80%,
+            rgba(190, 170, 135, 0.15),
+            transparent 55%
+        ),
+        repeating-linear-gradient(
+            0deg,
+            rgba(120, 99, 66, 0.025) 0px,
+            transparent 1px,
+            transparent 3px
+        );
+    background-attachment: fixed;
+    color: #304a43;
+    font-family: Georgia, serif;
+    text-align: center;
+}
+
+/* Main title */
+h1 {
+    color: #394b3c;
+    font-family: Georgia, serif;
+    font-size: 34px;
+    font-weight: normal;
+    letter-spacing: 1px;
+    margin: 25px auto 30px;
+}
+
+/* Decorative line under title */
+h1::after {
+    content: "";
+    display: block;
+    width: 100px;
+    height: 1px;
+    background-color: #9c8968;
+    margin: 18px auto 0;
+}
+
+/* Painting frame */
+.painting {
+    position: relative;
+    width: 700px;
+    height: 650px;
+    max-width: 100%;
+    margin: 20px auto;
+    overflow: hidden;
+    border: 12px solid #8b693f;
+    outline: 1px solid #b6a17e;
+    outline-offset: 5px;
+    box-sizing: border-box;
+    background-color: #45665a;
+    box-shadow:
+        0 8px 20px rgba(67, 54, 36, 0.18),
+        0 2px 5px rgba(67, 54, 36, 0.12);
+}
+
+/* Sky */
+.sky {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 35%;
+    background: linear-gradient(
+        #718b91,
+        #8fa58b
+    );
+}
+
+/* Background trees */
+.trees {
+    position: absolute;
+    top: 5%;
+    height: 50%;
+    border-radius: 45% 45% 10% 10%;
+}
+
+.tree-left {
+    left: -5%;
+    width: 40%;
+    background: linear-gradient(
+        90deg,
+        #24473c,
+        #577658
+    );
+}
+
+.tree-middle {
+    left: 30%;
+    width: 40%;
+    background: linear-gradient(
+        90deg,
+        #526c4b,
+        #82916b
+    );
+    border-radius: 50% 50% 15% 15%;
+}
+
+.tree-right {
+    right: -10%;
+    width: 45%;
+    background: linear-gradient(
+        90deg,
+        #607951,
+        #9aa77a
+    );
+}
+
+/* Hanging willow branches */
+.willow {
+    position: absolute;
+    top: 10%;
+    height: 34%;
+    width: 7%;
+    border-radius: 50%;
+    background-color: #748b60;
+}
+
+.willow-left {
+    left: 12%;
+    box-shadow:
+        25px 10px #526c4b,
+        45px 0 #83936b,
+        65px 15px #3e634d;
+}
+
+.willow-right {
+    right: 12%;
+    box-shadow:
+        -25px 10px #526c4b,
+        -45px 0 #83936b,
+        -65px 15px #3e634d;
+}
+
+/* Pond */
+.pond {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 48%;
+    background: linear-gradient(
+        #52766b,
+        #355e59,
+        #294a49
+    );
+}
+
+/* Water reflections */
+.reflection {
+    position: absolute;
+    height: 5px;
+    border-radius: 50%;
+    background-color: #b1c2a1;
+}
+
+.reflection-one {
+    top: 63%;
+    left: 8%;
+    width: 45%;
+    box-shadow:
+        80px 12px #819d88,
+        200px 5px #b3b8a0;
+}
+
+.reflection-two {
+    top: 72%;
+    left: 20%;
+    width: 55%;
+    background-color: #8fa8a0;
+    box-shadow:
+        -40px 14px #a7b6a0,
+        80px 25px #708f80;
+}
+
+.reflection-three {
+    top: 83%;
+    left: 5%;
+    width: 35%;
+    box-shadow:
+        180px -8px #9cae9b,
+        280px 8px #7b9a8a;
+}
+
+.reflection-four {
+    top: 91%;
+    left: 30%;
+    width: 55%;
+    background-color: #6e8d83;
+    box-shadow:
+        -130px 8px #a2ad96,
+        60px -12px #a4b4a1;
+}
+
+/* Bridge rails */
+.bridge-top {
+    position: absolute;
+    top: 40%;
+    left: 9%;
+    width: 82%;
+    height: 8px;
+    background-color: #b9cec1;
+    z-index: 4;
+}
+
+.bridge-middle-one {
+    position: absolute;
+    top: 44%;
+    left: 9%;
+    width: 82%;
+    height: 4px;
+    background-color: #b9cec1;
+    z-index: 4;
+}
+
+.bridge-middle-two {
+    position: absolute;
+    top: 47%;
+    left: 9%;
+    width: 82%;
+    height: 4px;
+    background-color: #b9cec1;
+    z-index: 4;
+}
+
+.bridge-deck {
+    position: absolute;
+    top: 50%;
+    left: 9%;
+    width: 82%;
+    height: 8px;
+    background-color: #91ada1;
+    z-index: 4;
+}
+
+/* Vertical bridge supports */
+.bridge-post {
+    position: absolute;
+    top: 40%;
+    width: 7px;
+    height: 98px;
+    background-color: #b9cec1;
+    z-index: 5;
+}
+
+.post-one {
+    left: 10%;
+}
+
+.post-two {
+    left: 30%;
+}
+
+.post-three {
+    left: 50%;
+}
+
+.post-four {
+    left: 70%;
+}
+
+.post-five {
+    left: 89%;
+}
+
+/* Lily pads */
+.lily {
+    position: absolute;
+    width: 75px;
+    height: 20px;
+    background-color: #9aa978;
+    border-radius: 50%;
+    z-index: 5;
+    transition: transform 0.3s ease;
+}
+
+.lily-one {
+    top: 73%;
+    left: 10%;
+}
+
+.lily-two {
+    top: 82%;
+    left: 35%;
+}
+
+.lily-three {
+    top: 77%;
+    left: 65%;
+}
+
+.lily-four {
+    top: 89%;
+    left: 18%;
+}
+
+.lily-five {
+    top: 86%;
+    left: 76%;
+}
+
+.lily-six {
+    top: 68%;
+    left: 47%;
+}
+
+/* Flower shapes */
+.flower {
+    position: absolute;
+    width: 28px;
+    height: 20px;
+    left: 25px;
+    bottom: 8px;
+    border-radius: 50%;
+    background: radial-gradient(
+        circle,
+        #f6e7bf 0 15%,
+        #e9b5bc 35%,
+        #d88e9d 75%
+    );
+    box-shadow:
+        -7px 3px #e9b5bc,
+        7px 3px #e9b5bc,
+        0 -5px #f0c4c9;
+}
+
+/* Cream-colored flowers */
+.flower.white {
+    background: radial-gradient(
+        circle,
+        #e9d9a7 0 15%,
+        #fff1d6 45%,
+        #e5d5bd 80%
+    );
+    box-shadow:
+        -7px 3px #f5e7d0,
+        7px 3px #f5e7d0,
+        0 -5px #fff1d6;
+}
+
+/* Pink flowers */
+.flower.pink {
+    background: radial-gradient(
+        circle,
+        #f5e1b3 0 15%,
+        #e6a1b0 45%,
+        #d9859b 80%
+    );
+}
+
+/* Lily hover interaction */
+.lily:hover {
+    transform: translateY(-8px) scale(1.1);
+}
+
+/* Responsive layout */
+@media (max-width: 720px) {
+    body {
+        padding: 12px;
+    }
+
+    h1 {
+        font-size: 26px;
+    }
+
+    .painting {
+        width: 100%;
+        height: auto;
+        aspect-ratio: 688 / 626;
+    }
+}
+
+/* Water ripples */
+.ripple {
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    border: 2px solid #d5e5d6;
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+    z-index: 20;
+    animation: ripple-effect 1s ease-out forwards;
+}
+
+@keyframes ripple-effect {
+    from {
+        width: 10px;
+        height: 10px;
+        opacity: 0.9;
+    }
+
+    to {
+        width: 100px;
+        height: 100px;
+        opacity: 0;
+    }
+}
+
+/* Artist information */
+.artist-info {
+    max-width: 400px;
+    margin: 35px auto;
+    padding: 25px;
+    border-top: 1px solid #8b9b88;
+    color: #304a43;
+    font-family: Georgia, serif;
+}
+
+.artist-info p {
+    font-size: 11px;
+    letter-spacing: 3px;
+    color: #71836f;
+}
+
+.artist-info h2 {
+    font-size: 28px;
+    font-weight: normal;
+    margin: 12px 0 20px;
+}
+
+.artist-button {
+    display: inline-block;
+    padding: 12px 24px;
+    border: 1px solid #526c5b;
+    border-radius: 3px;
+    color: #304a43;
+    text-decoration: none;
+    font-size: 14px;
+    transition: all 0.3s ease;
+}
+
+.artist-button:hover {
+    background-color: #526c5b;
+    color: #fffdf5;
+    transform: translateY(-3px);
+    box-shadow: 0 5px 12px #304a4325;
+}
+
+/* Garden sound button */
+.garden-audio {
+    margin: 20px auto;
+}
+
+.garden-audio button {
+    padding: 12px 22px;
+    border: 1px solid #526c5b;
+    background: #f3eee4;
+    color: #304a43;
+    font: 15px Georgia, serif;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.garden-audio button:hover {
+    background: #526c5b;
+    color: white;
+}
+
+/* Flower garden controls */
+.flower-controls {
+    max-width: 500px;
+    margin: 25px auto;
+    padding: 20px;
+    background: rgba(244, 239, 227, 0.85);
+    border: 1px solid #c9c0ad;
+    color: #304a43;
+    box-shadow: 2px 3px 8px rgba(67, 54, 36, 0.08);
+}
+
+.garden-heading {
+    font-size: 12px;
+    letter-spacing: 3px;
+}
+
+.flower-controls button {
+    margin: 5px;
+    padding: 12px 22px;
+    border: 1px solid #526c5b;
+    background: #f3eee4;
+    color: #304a43;
+    font: 15px Georgia, serif;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.flower-controls button:hover {
+    background: #526c5b;
+    color: white;
+}
+
+.flower-controls button.active {
+    background: #a45f68;
+    color: white;
+}
+
+#lilyCount {
+    font-size: 14px;
+    font-weight: bold;
+}
+
+#gardenMessage {
+    font-size: 13px;
+    font-style: italic;
+}

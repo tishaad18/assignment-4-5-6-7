@@ -1,0 +1,316 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Water Lily Pond</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <h1>Bridge over a Pond of Water Lilies</h1>
+
+    <div class="painting">
+
+        <!-- Sky -->
+        <div class="sky"></div>
+
+        <!-- Background trees -->
+        <div class="trees tree-left"></div>
+        <div class="trees tree-middle"></div>
+        <div class="trees tree-right"></div>
+
+        <!-- Hanging willow branches -->
+        <div class="willow willow-left"></div>
+        <div class="willow willow-right"></div>
+
+        <!-- Pond -->
+        <div class="pond"></div>
+
+        <!-- Water reflections -->
+        <div class="reflection reflection-one"></div>
+        <div class="reflection reflection-two"></div>
+        <div class="reflection reflection-three"></div>
+        <div class="reflection reflection-four"></div>
+
+        <!-- Rectangular bridge -->
+        <div class="bridge-top"></div>
+        <div class="bridge-middle-one"></div>
+        <div class="bridge-middle-two"></div>
+        <div class="bridge-deck"></div>
+
+        <!-- Vertical bridge supports -->
+        <div class="bridge-post post-one"></div>
+        <div class="bridge-post post-two"></div>
+        <div class="bridge-post post-three"></div>
+        <div class="bridge-post post-four"></div>
+        <div class="bridge-post post-five"></div>
+
+        <!-- Water lilies -->
+        <div class="lily lily-one">
+            <div class="flower pink"></div>
+        </div>
+
+        <div class="lily lily-two">
+            <div class="flower white"></div>
+        </div>
+
+        <div class="lily lily-three">
+            <div class="flower pink"></div>
+        </div>
+
+        <div class="lily lily-four">
+            <div class="flower pink"></div>
+        </div>
+
+        <div class="lily lily-five">
+            <div class="flower white"></div>
+        </div>
+
+        <div class="lily lily-six">
+            <div class="flower pink"></div>
+        </div>
+
+    </div>
+   
+    <div class="garden-audio">
+        <audio id="gardenSound" loop>
+            <source src="garden-sounds.mp3" type="audio/mpeg">
+        </audio>
+
+        <button id="soundButton" type="button">
+            ♫ Enter the Garden
+        </button>
+    </div>
+    <div class="flower-controls">
+        <p class="garden-heading">Play Around!</p>
+
+        <button id="addFlower" type="button">
+            + Plant a Lily
+        </button>
+
+        <button id="removeFlower" type="button">
+            Remove Mode: Off
+        </button>
+
+        <p id="lilyCount">Lilies in your garden: 6</p>
+        <p id="gardenMessage">Add flowers to create your own pond.</p>
+    </div>
+    <script>
+    const painting = document.querySelector(".painting");
+
+    let draggedLily = null;
+    let offsetX = 0;
+    let offsetY = 0;
+
+    // Drag a lily
+    painting.addEventListener("pointerdown", function(event) {
+        const lily = event.target.closest(".lily");
+
+        if (!lily || event.button !== 0) return;
+
+        draggedLily = lily;
+
+        const rect = lily.getBoundingClientRect();
+
+        offsetX = event.clientX - rect.left;
+        offsetY = event.clientY - rect.top;
+
+        lily.style.zIndex = 100;
+        lily.setPointerCapture(event.pointerId);
+    });
+
+    // Move the lily while dragging
+    painting.addEventListener("pointermove", function(event) {
+        if (!draggedLily) return;
+
+        const rect = painting.getBoundingClientRect();
+
+        let x = event.clientX - rect.left
+            - painting.clientLeft - offsetX;
+
+        let y = event.clientY - rect.top
+            - painting.clientTop - offsetY;
+
+        // Keep the lily inside the painting
+        x = Math.max(0, Math.min(
+            x, painting.clientWidth - draggedLily.offsetWidth
+        ));
+
+        y = Math.max(0, Math.min(
+            y, painting.clientHeight - draggedLily.offsetHeight
+        ));
+
+        draggedLily.style.left = x + "px";
+        draggedLily.style.top = y + "px";
+    });
+
+    // Stop dragging
+    painting.addEventListener("pointerup", function() {
+        if (draggedLily) {
+            draggedLily.style.zIndex = 10;
+            draggedLily = null;
+        }
+    });
+
+    painting.addEventListener("pointercancel", function() {
+        draggedLily = null;
+    });
+
+    // Double-click a lily to duplicate it
+    painting.addEventListener("dblclick", function(event) {
+        const lily = event.target.closest(".lily");
+
+        if (!lily) return;
+
+        event.preventDefault();
+
+        const copy = lily.cloneNode(true);
+
+        // Place the copy slightly to the right and below
+        copy.style.left = (lily.offsetLeft + 20) + "px";
+        copy.style.top = (lily.offsetTop + 20) + "px";
+        copy.style.zIndex = 10;
+
+        painting.appendChild(copy);
+    });
+    </script>
+<script>
+const pond = document.querySelector(".painting");
+
+pond.addEventListener("click", function(event) {
+    if (event.target.closest(".lily")) return;
+
+    const rect = pond.getBoundingClientRect();
+    const ripple = document.createElement("div");
+
+    ripple.className = "ripple";
+    ripple.style.left =
+        (event.clientX - rect.left - pond.clientLeft) + "px";
+    ripple.style.top =
+        (event.clientY - rect.top - pond.clientTop) + "px";
+
+    pond.appendChild(ripple);
+
+    setTimeout(() => ripple.remove(), 1000);
+});
+</script>
+<script>
+const paintingArea = document.querySelector(".painting");
+const addLilyButton = document.querySelector("#add-lily");
+
+addLilyButton.addEventListener("click", function() {
+    const lily = document.createElement("div");
+    lily.className = "lily";
+
+    const flower = document.createElement("div");
+    flower.className = "flower pink";
+
+    lily.appendChild(flower);
+
+    const maxX = paintingArea.clientWidth - 75;
+    const maxY = paintingArea.clientHeight - 30;
+
+    lily.style.left = Math.random() * maxX + "px";
+    lily.style.top = Math.random() * maxY + "px";
+
+    paintingArea.appendChild(lily);
+});
+</script>
+<div class="artist-info">
+    <h2>Claude Monet</h2>
+    <a
+        href="https://en.wikipedia.org/wiki/Claude_Monet"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="artist-button"
+    >
+        About the Artist ↗
+    </a>
+</div>
+<script>
+const gardenSound = document.getElementById("gardenSound");
+const soundButton = document.getElementById("soundButton");
+
+soundButton.addEventListener("click", async () => {
+    if (gardenSound.paused) {
+        try {
+            await gardenSound.play();
+            soundButton.textContent = "♫ Leave the Sound On";
+        } catch (error) {
+            soundButton.textContent = "Sound unavailable — check audio file";
+        }
+    } else {
+        gardenSound.pause();
+        soundButton.textContent = "♫ Enter the Garden";
+    }
+});
+</script>
+<script>
+const garden = document.querySelector(".painting");
+const addFlower = document.getElementById("addFlower");
+const removeFlower = document.getElementById("removeFlower");
+const lilyCount = document.getElementById("lilyCount");
+const gardenMessage = document.getElementById("gardenMessage");
+
+let removeMode = false;
+
+function updateLilyCount() {
+    const total = garden.querySelectorAll(".lily").length;
+    lilyCount.textContent = `Lilies in your garden: ${total}`;
+}
+
+addFlower.addEventListener("click", () => {
+    const lily = document.createElement("div");
+    lily.className = "lily";
+
+    const flower = document.createElement("div");
+    flower.className = Math.random() > 0.5
+        ? "flower pink"
+        : "flower white";
+
+    lily.appendChild(flower);
+
+    const maxX = Math.max(0, garden.clientWidth - 75);
+    const maxY = Math.max(0, garden.clientHeight - 30);
+
+    lily.style.left = Math.random() * maxX + "px";
+    lily.style.top = Math.random() * maxY + "px";
+
+    garden.appendChild(lily);
+    updateLilyCount();
+
+    gardenMessage.textContent = "A new flower has bloomed!";
+});
+
+removeFlower.addEventListener("click", () => {
+    removeMode = !removeMode;
+
+    removeFlower.textContent = removeMode
+        ? "Remove Mode: On"
+        : "Remove Mode: Off";
+
+    removeFlower.classList.toggle("active", removeMode);
+
+    gardenMessage.textContent = removeMode
+        ? "Click a lily to remove it."
+        : "Add flowers to create your own pond.";
+});
+
+garden.addEventListener("click", (event) => {
+    if (!removeMode) return;
+
+    const lily = event.target.closest(".lily");
+    if (!lily || !garden.contains(lily)) return;
+
+    lily.remove();
+    updateLilyCount();
+
+    gardenMessage.textContent = "Lily removed from your garden.";
+});
+
+updateLilyCount();
+</script>
+</body>
+</html>
